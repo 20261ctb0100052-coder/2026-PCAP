@@ -9,7 +9,7 @@ java Fliperama
 
 ## Arquivos
 - Fliperama.java: [uma linha]
-Fliperama.java: contém as classes, o menu, os jogos e as funções do programa.
+Fliperama.java: contém as classes, o menu, os jogos e as funções do programa
 
 - jogadores.csv: [uma linha: o que cada coluna guarda]
 jogadores.csv: guarda os apelidos dos jogadores e a quantidade de partidas realizadas.

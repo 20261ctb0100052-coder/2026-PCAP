@@ -2,7 +2,7 @@
  * Disciplina: 2026-PCAP
  * Projeto   : MeuApp v5.0 - o Fliperama em Java (Aula 33)
  * Autor     : Pedro Noimann
- * LIAC      : Menu com validacao, cadastro de jogadores em fichas (classe
+ * LIAC       Menu com validacao, cadastro de jogadores em fichas (classe
  *             Jogador) numa lista que cresce, e um jogo que conta as
  *             partidas de quem jogou
  */
