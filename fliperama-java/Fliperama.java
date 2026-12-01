@@ -19,7 +19,7 @@ class Jogador {
 }
 
 public class Fliperama {
-    static final String DONO = "SEU NOME";
+    static final String DONO = "Pedro Noimann";
     static final String ARQUIVO = "jogadores.csv";
     static Scanner teclado = new Scanner(System.in);
     static Random sorteio = new Random();
@@ -109,6 +109,13 @@ public class Fliperama {
 
         titulo("NOVO JOGADOR");
         novo.apelido = lerTexto("Apelido");
+        novo.partidas = 0;
+
+         if (buscar(jogadores, novo.apelido) != -1) {
+             System.out.println("Esse apelido ja esta cadastrado!");
+             return;
+         }
+         
         novo.partidas = 0;
         jogadores.add(novo);             // a ficha inteira entra na lista
         System.out.println("Jogador " + novo.apelido + " cadastrado.");
