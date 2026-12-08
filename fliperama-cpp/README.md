@@ -21,7 +21,7 @@ g++ -Wall fliperama.cpp -o fliperama
 
 ## O que o C++ decidiu por mim
 [duas linhas: uma coisa que em C voce escrevia e em C++ a linguagem faz]
-Em C, eu precisava cuidar do tamanho dos vetores e usar comandos como strcpy e strcmp para trabalhar com textos. Já em C++, ficou mais fácil usando string e vector, que ajudam a guardar e comparar as informações.
+Em C, eu precisava cuidar do tamanho dos vetores e usar comandos como strcpy e strcmp para trabalhar com textos. Já em C++, ficou mais fácil usando string e vector, que ajudam a guardar e comparar as informações
 
 ## Autoavaliacao
 | Criterio | Conceito que espero | Onde se prova (arquivo e linha) |

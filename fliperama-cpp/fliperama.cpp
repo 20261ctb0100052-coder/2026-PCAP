@@ -14,28 +14,33 @@
 #include <ctime>
 using namespace std;
 
+
 #define DONO "Pedro Noimann"
 #define ARQUIVO "jogadores.csv"
 
+
 void linha() {
-    cout << "----------------------------------------" << endl;
+    cout << "==========================================" << endl;
 }
+
 
 void titulo(string texto) {
     linha();
-    cout << "   " << texto << endl;
+    cout << "  " << texto << endl;
     linha();
 }
+
 
 int ler_numero(string mensagem, int minimo, int maximo) {
     int numero;
 
-    cout << mensagem << ": ";
+
+    cout << mensagem << "; ";
     cin >> numero;
     while (cin.fail() || numero < minimo || numero > maximo) {
         if (cin.fail()) {
-            cin.clear();                 // destrava o cin, que parou no que não é número
-            cin.ignore(1000, '\n');      // e joga fora o resto da linha
+            cin.clear();              // destrava o cin, que parou no que nao era numero
+            cin.ignore(1000, '\n');   // e joga fora o resto da linha 
         }
         cout << "Opcao invalida! Tente de novo: ";
         cin >> numero;
@@ -43,16 +48,20 @@ int ler_numero(string mensagem, int minimo, int maximo) {
     return numero;
 }
 
+
 string ler_texto(string mensagem) {
     string texto;
+
 
     cout << mensagem << ": ";
     cin >> texto;   // uma palavra, sem espacos
     return texto;
 }
 
-int buscar(vector<string>& apelidos, string procurado) {
+
+int buscar(vector<string> &apelidos, string procurado) {
     int i, qtd = apelidos.size();
+
 
     for (i = 0; i < qtd; i++) {
         if (apelidos[i] == procurado) {
@@ -61,41 +70,58 @@ int buscar(vector<string>& apelidos, string procurado) {
     }
     return -1;
 }
-
-void salvar(vector<string>& apelidos, vector<int>& partidas) {
+    
+void salvar(vector<string> &apelidos, vector<int> &partidas) {
     ofstream arquivo(ARQUIVO);
     int i, qtd = apelidos.size();
 
+
     for (i = 0; i < qtd; i++) {
-        arquivo << apelidos[i] << ',' << partidas[i] << endl;
+        arquivo << apelidos[i] << "," << partidas[i] << endl;
     }
 }
 
-void carregar(vector<string>& apelidos, vector<int>& partidas) {
+
+void carregar(vector<string> &apelidos, vector<int> &partidas) {
     ifstream arquivo(ARQUIVO);
     string apelido;
     int n;
 
+
     while (getline(arquivo, apelido, ',')) {  // le ate a virgula
-        arquivo >> n;                         // o numero de partidas
-        arquivo.ignore();                     // o Enter que sobrou
+        arquivo >> n;                        // o numero de partidas
+        arquivo.ignore();                    // o Enter que sobrou
         apelidos.push_back(apelido);
         partidas.push_back(n);
     }
 }
 
+
 void cadastrar(vector<string> &apelidos, vector<int> &partidas) {
     string novo;
 
+
     titulo("NOVO JOGADOR");
     novo = ler_texto("Apelido (sem espacos)");
+
+
+    if (buscar(apelidos, novo) != -1) {
+        cout << "Esse apelido ja esta cadastrado." << endl;
+        return;
+    }
+
+
+
+
     apelidos.push_back(novo);
     partidas.push_back(0);
     cout << "Jogador " << novo << " cadastrado." << endl;
 }
 
-void listar(vector<string>& apelidos, vector<int>& partidas) {
+
+void listar(vector<string> &apelidos, vector<int> &partidas) {
     int i, qtd = apelidos.size();
+
 
     titulo("JOGADORES CADASTRADOS");
     if (qtd == 0) {
@@ -106,9 +132,11 @@ void listar(vector<string>& apelidos, vector<int>& partidas) {
     }
 }
 
+
 void jogar_adivinhe(vector<string>& apelidos, vector<int>& partidas) {
     string quem;
     int pos, segredo, palpite, tentativas;
+
 
     titulo("ADIVINHE O NUMERO");
     quem = ler_texto("Quem vai jogar");
@@ -118,8 +146,10 @@ void jogar_adivinhe(vector<string>& apelidos, vector<int>& partidas) {
         return;
     }
 
+
     segredo = rand() % 100 + 1;
     cout << "Pensei num numero de 1 a 100." << endl;
+
 
     palpite = ler_numero("Seu palpite", 1, 100);
     tentativas = 1;
@@ -134,33 +164,38 @@ void jogar_adivinhe(vector<string>& apelidos, vector<int>& partidas) {
     }
     cout << "Acertou em " << tentativas << " tentativas, " << quem << "!" << endl;
 
-    partidas[pos] = partidas[pos] + 1;   // a partida so conta quando o jogo termina
+
+    partidas[pos] = partidas[pos] + 1;  // a partida so conta quando o jogo termina
 }
+
 
 void mostrar_menu() {
     linha();
-    cout << "   FLIPERAMA DO " << DONO << endl;
+    cout << "  FLIPERAMA DO " << DONO << endl;
     linha();
     cout << "[1] Adivinhe o Numero" << endl;
     cout << "[2] Cadastrar jogador" << endl;
     cout << "[3] Listar jogadores" << endl;
-    cout << "[0] Sair" << endl;
+    cout << "[0] sair" << endl;
     linha();
 }
+
 
 int main() {
     vector<string> apelidos;
     vector<int> partidas;
     int opcao;
 
-  srand(time(NULL));
-  carregar(apelidos, partidas);
+
+    srand(time(NULL));
+    carregar(apelidos, partidas);
+
 
     mostrar_menu();
     opcao = ler_numero("Sua escolha", 0, 3);
-    while (opcao != 0) {
+    while (opcao !=0) {
         if (opcao == 1) {
-            jogar_adivinhe(apelidos, partidas);
+           jogar_adivinhe(apelidos, partidas);
         } else if (opcao == 2) {
             cadastrar(apelidos, partidas);
         } else {
@@ -170,7 +205,7 @@ int main() {
         opcao = ler_numero("Sua escolha", 0, 3);
     }
 
+
     salvar(apelidos, partidas);
     titulo("Ate a proxima!");
     return 0;
-}
